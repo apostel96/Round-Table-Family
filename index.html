@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Round Table Family Restaurant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cream: #f5efe6;
+        --latte: #e6d5c3;
+        --wood: #7a4a2a;
+        --brick: #a94837;
+        --olive: #6c5b41;
+        --espresso: #2f1b12;
+        --ink: #1f1b17;
+        --white: #ffffff;
+        --sand: #f3e7da;
+        --toast: #e9d5c2;
+        --cider: #f6efe7;
+        --shadow: 0 20px 40px rgba(47, 27, 18, 0.18);
+        --soft-shadow: 0 12px 25px rgba(47, 27, 18, 0.14);
+        --radius: 22px;
+        --radius-sm: 14px;
+        --header-height: 72px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Work Sans", sans-serif;
+        color: var(--ink);
+        background: var(--cider);
+        line-height: 1.6;
+        padding-top: var(--header-height);
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .page {
+        position: relative;
+        overflow: visible;
+      }
+
+      .page::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.55), transparent 50%),
+          radial-gradient(circle at 80% 0%, rgba(255, 239, 228, 0.7), transparent 55%),
+          radial-gradient(circle at 70% 70%, rgba(255, 222, 210, 0.5), transparent 60%);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .container {
+        width: min(1120px, 92vw);
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+      }
+
+      .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 10;
+        background: rgba(245, 239, 230, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(122, 74, 42, 0.12);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 16px 0;
+      }
+
+      .logo {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.6rem;
+        letter-spacing: 0.5px;
+        font-weight: 700;
+        color: var(--espresso);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 18px;
+        font-size: 0.95rem;
+        color: var(--olive);
+      }
+
+      .nav-links a {
+        padding-bottom: 2px;
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.2s ease, color 0.2s ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--brick);
+        border-color: var(--brick);
+      }
+
+      .hero {
+        position: relative;
+        padding: 96px 0 90px;
+      }
+
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(120deg, rgba(47, 27, 18, 0.7), rgba(47, 27, 18, 0.35)),
+          url("physical storefront photo.jpg") center/cover no-repeat;
+        filter: saturate(1.1);
+        z-index: 0;
+      }
+
+      .hero-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 40px;
+        align-items: center;
+      }
+
+      .hero-copy {
+        background: rgba(255, 255, 255, 0.86);
+        border-radius: var(--radius);
+        padding: 36px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(6px);
+        animation: rise 0.8s ease both;
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero h1 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2.6rem, 4vw, 4rem);
+        line-height: 1.05;
+        margin: 0 0 16px;
+        color: var(--espresso);
+      }
+
+      .hero p {
+        margin: 0 0 24px;
+        font-size: 1.05rem;
+        color: #3e2d23;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .btn {
+        padding: 12px 22px;
+        border-radius: 999px;
+        font-weight: 600;
+        border: 1px solid transparent;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-primary {
+        background: var(--brick);
+        color: var(--white);
+        box-shadow: var(--soft-shadow);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 30px rgba(169, 72, 55, 0.35);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: var(--brick);
+        border-color: rgba(169, 72, 55, 0.4);
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px 22px;
+        margin-top: 22px;
+        font-size: 0.95rem;
+        color: #4f3b2d;
+      }
+
+      .meta-pill {
+        background: rgba(122, 74, 42, 0.08);
+        border-radius: 999px;
+        padding: 6px 12px;
+      }
+
+      .hero-card {
+        position: relative;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: var(--radius);
+        padding: 14px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(6px);
+      }
+
+      .hero-card img {
+        width: 100%;
+        height: 320px;
+        object-fit: cover;
+        border-radius: var(--radius-sm);
+      }
+
+      .badge {
+        position: absolute;
+        top: 18px;
+        left: 18px;
+        background: rgba(169, 72, 55, 0.92);
+        color: var(--white);
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+
+      .section-wrap {
+        padding: 72px 0;
+      }
+
+      .section-warm {
+        background: linear-gradient(140deg, rgba(247, 242, 234, 0.98), rgba(242, 230, 216, 0.98));
+      }
+
+      .section-toast {
+        background: linear-gradient(140deg, rgba(236, 220, 205, 0.96), rgba(247, 239, 231, 0.96));
+      }
+
+      .section-cream {
+        background: linear-gradient(140deg, rgba(250, 245, 240, 0.98), rgba(243, 231, 218, 0.98));
+      }
+
+      .section-deep {
+        background: linear-gradient(120deg, rgba(122, 74, 42, 0.12), rgba(255, 255, 255, 0.92));
+      }
+
+      .section-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2rem, 3vw, 2.8rem);
+        color: var(--espresso);
+        margin-bottom: 12px;
+      }
+
+      .section-subtitle {
+        color: #5a4739;
+        max-width: 640px;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 28px;
+        margin-top: 32px;
+      }
+
+      .about-card {
+        background: var(--white);
+        border-radius: var(--radius);
+        padding: 28px;
+        box-shadow: var(--soft-shadow);
+      }
+
+      .about-card h3 {
+        margin-top: 0;
+        color: var(--brick);
+      }
+
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 22px;
+        margin-top: 32px;
+      }
+
+      .menu-card {
+        background: rgba(255, 255, 255, 0.92);
+        border-radius: var(--radius);
+        padding: 24px;
+        box-shadow: var(--soft-shadow);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .menu-card h4 {
+        margin: 0;
+        font-size: 1.2rem;
+        color: var(--espresso);
+      }
+
+      .menu-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        color: #5b4434;
+      }
+
+      .menu-list li {
+        padding: 6px 0;
+        border-bottom: 1px dashed rgba(122, 74, 42, 0.2);
+      }
+
+      .menu-list li:last-child {
+        border-bottom: none;
+      }
+
+      .menu-cta {
+        margin-top: 26px;
+      }
+
+      .love-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+        margin-top: 32px;
+      }
+
+      .love-card {
+        background: var(--white);
+        border-radius: var(--radius);
+        padding: 22px;
+        box-shadow: var(--soft-shadow);
+        border: 1px solid rgba(122, 74, 42, 0.08);
+      }
+
+      .stars {
+        color: #d28b32;
+        font-size: 1.1rem;
+        margin-bottom: 8px;
+      }
+
+      .visit-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 26px;
+        margin-top: 32px;
+      }
+
+      .visit-card {
+        background: var(--white);
+        border-radius: var(--radius);
+        padding: 24px;
+        box-shadow: var(--soft-shadow);
+      }
+
+      .map-embed {
+        border-radius: var(--radius);
+        overflow: hidden;
+        min-height: 260px;
+        box-shadow: var(--soft-shadow);
+        border: 1px solid rgba(122, 74, 42, 0.12);
+      }
+
+      footer {
+        background: #efe3d5;
+        padding: 36px 0 46px;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 18px;
+      }
+
+      .footer-item h4 {
+        margin: 0 0 8px;
+        font-size: 1.1rem;
+        color: var(--espresso);
+      }
+
+      .footer-item p {
+        margin: 0;
+        color: #5a4639;
+      }
+
+      .fade-in {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 720px) {
+        .nav {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .nav-links {
+          flex-wrap: wrap;
+        }
+
+        .hero-copy {
+          padding: 28px;
+        }
+
+        .hero-card img {
+          height: 240px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <div class="container">
+          <nav class="nav">
+            <div class="logo">Round Table Family Restaurant</div>
+            <div class="nav-links">
+              <a href="#about">About</a>
+              <a href="#menu">Menu</a>
+              <a href="#reviews">Reviews</a>
+              <a href="#visit">Visit</a>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero section-wrap section-deep">
+          <div class="hero-bg" aria-hidden="true"></div>
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <h1>Good Food. Good People. Good Mornings.</h1>
+              <p>
+                A cozy hometown table serving fresh, made-from-scratch comfort food.
+                Wake up to warm breakfasts, linger over lunch, and leave knowing you belong here.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#menu">View Menu</a>
+                <a class="btn btn-ghost" href="tel:+16184666618">Call Now</a>
+              </div>
+              <div class="hero-meta">
+                <span class="meta-pill">4.6 stars (1,078 reviews)</span>
+                <span class="meta-pill">$10-$20</span>
+                <span class="meta-pill">Dine-in & Takeout</span>
+              </div>
+            </div>
+            <div class="hero-card">
+              <span class="badge">4.6 stars - 1,078 reviews</span>
+              <img src="physical storefront photo.jpg" alt="Round Table Family Restaurant storefront" />
+            </div>
+          </div>
+        </section>
+
+        <section id="about" class="section-wrap section-cream fade-in">
+          <div class="container">
+            <div class="section-title">A local favorite, family-owned since day one.</div>
+            <p class="section-subtitle">
+              Round Table Family Restaurant is your neighborhood kitchen in Godfrey. We serve
+              comforting classics with consistency, friendly faces, and a touch of modern polish.
+            </p>
+            <div class="about-grid">
+              <div class="about-card">
+                <h3>Comfort done right</h3>
+                <p>
+                  Fluffy pancakes, savory skillets, and homemade soups crafted with the same care
+                  you'd expect from your own kitchen.
+                </p>
+              </div>
+              <div class="about-card">
+                <h3>Friendly and familiar</h3>
+                <p>
+                  Whether you're a regular or stopping in for the first time, our team makes every
+                  table feel like home.
+                </p>
+              </div>
+              <div class="about-card">
+                <h3>Always worth the stop</h3>
+                <p>
+                  Open daily with a welcoming atmosphere for families, couples, and early risers who
+                  want a warm meal without the wait.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="menu" class="section-wrap section-warm fade-in">
+          <div class="container">
+            <div class="section-title">Menu highlights</div>
+            <p class="section-subtitle">
+              Hearty breakfasts, satisfying lunches, and classics that taste like home.
+            </p>
+            <div class="menu-grid">
+              <div class="menu-card">
+                <h4>Breakfast</h4>
+                <ul class="menu-list">
+                  <li>Buttermilk pancakes</li>
+                  <li>Farmhouse omelets</li>
+                  <li>Biscuits & gravy</li>
+                  <li>Country fried steak</li>
+                </ul>
+              </div>
+              <div class="menu-card">
+                <h4>Lunch</h4>
+                <ul class="menu-list">
+                  <li>Classic club sandwich</li>
+                  <li>Homestyle meatloaf</li>
+                  <li>Chicken salad melt</li>
+                  <li>Fresh soups & salads</li>
+                </ul>
+              </div>
+              <div class="menu-card">
+                <h4>Classics</h4>
+                <ul class="menu-list">
+                  <li>Hand-breaded tenders</li>
+                  <li>Hot open-faced turkey</li>
+                  <li>Daily pie selections</li>
+                  <li>Fresh-brewed coffee</li>
+                </ul>
+              </div>
+            </div>
+            <div class="menu-cta">
+              <a class="btn btn-primary" href="#">See Full Menu</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="reviews" class="section-wrap section-toast fade-in">
+          <div class="container">
+            <div class="section-title">Why locals love us</div>
+            <p class="section-subtitle">
+              4.6 stars and 1,078 reviews from neighbors who come back for the food and the people.
+            </p>
+            <div class="love-grid">
+              <div class="love-card">
+                <div class="stars">5-star rating</div>
+                <p>
+                  "Feels like a family kitchen. Always warm, always delicious, and the coffee is
+                  never empty."
+                </p>
+                <strong>- Heather M.</strong>
+              </div>
+              <div class="love-card">
+                <div class="stars">5-star rating</div>
+                <p>
+                  "Perfect spot for breakfast with the kids. Fast service, generous portions, and
+                  friendly staff."
+                </p>
+                <strong>- Carl J.</strong>
+              </div>
+              <div class="love-card">
+                <div class="stars">4-star rating</div>
+                <p>
+                  "Consistently good comfort food. The meatloaf and pies are a must when you visit."
+                </p>
+                <strong>- Denise R.</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="visit" class="section-wrap section-cream fade-in">
+          <div class="container">
+            <div class="section-title">Visit us in Godfrey</div>
+            <p class="section-subtitle">
+              Open every day, bright and early. Drop in for breakfast, lunch, or a cozy dinner.
+            </p>
+            <div class="visit-grid">
+              <div class="visit-card">
+                <h3>Round Table Family Restaurant</h3>
+                <p>5407 Godfrey Rd B, Godfrey, IL 62035</p>
+                <p><strong>Phone:</strong> <a href="tel:+16184666618">(618) 466-6618</a></p>
+                <p><strong>Hours:</strong> Mon-Sun - 6:00 AM - 8:00 PM</p>
+                <p><strong>Services:</strong> Dine-in, Takeout (No delivery)</p>
+              </div>
+              <div class="map-embed">
+                <iframe
+                  title="Round Table Family Restaurant map"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6206.176258624587!2d-90.1905134!3d38.944815!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87df43ab4c67a103%3A0xcb961abca0be6636!2sRound%20Table%20Family%20Restaurant!5e0!3m2!1sen!2sus!4v1767121604633!5m2!1sen!2sus"
+                  width="100%"
+                  height="100%"
+                  style="border:0; min-height: 260px;"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div class="container footer-grid">
+          <div class="footer-item">
+            <h4>Hours</h4>
+            <p>Monday-Sunday</p>
+            <p>6:00 AM - 8:00 PM</p>
+          </div>
+          <div class="footer-item">
+            <h4>Address</h4>
+            <p>5407 Godfrey Rd B</p>
+            <p>Godfrey, IL 62035</p>
+          </div>
+          <div class="footer-item">
+            <h4>Phone</h4>
+            <p><a href="tel:+16184666618">(618) 466-6618</a></p>
+          </div>
+          <div class="footer-item">
+            <h4>Connect</h4>
+            <p><a href="https://www.facebook.com/profile.php?id=100063545021463" target="_blank" rel="noreferrer">Facebook</a></p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+      <footer>
+    <div class="container">
+      <p>© 2025 Austin Postel — Demo Concept. Not licensed for use without permission.</p>
+    </div>
+  </footer>
+
+    <script>
+      const observers = document.querySelectorAll(".fade-in");
+      const revealOnScroll = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+
+      observers.forEach((section) => revealOnScroll.observe(section));
+    </script>
+  </body>
+</html>
